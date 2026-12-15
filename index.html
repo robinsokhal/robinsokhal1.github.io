@@ -42,7 +42,55 @@ const subjects=[
 {name:'Commercial Studies',icon:'◇',accent:'#c5b1dc',desc:'Definitions, concepts & examples',chapters:'Business · Finance · Management'}
 ];
 let resources=[];resources.push({title:'Chapter 1 – Introduction to GST',subject:'Mathematics',url:'Maths/GST/IMG_4627.png'});subjectGrid=document.getElementById('subjectGrid'),noteGrid=document.getElementById('noteGrid');
-function renderSubjects(filter=''){subjectGrid.innerHTML='';let list=subjects.filter(s=>(s.name+' '+s.chapters+' '+s.desc).toLowerCase().includes(filter.toLowerCase()));if(!list.length){subjectGrid.innerHTML='<div class="empty">No matching subject yet. Try another search.</div>';return}list.forEach(s=>{let el=document.createElement('article');el.className='subject';el.style.setProperty('--accent',s.accent);el.innerHTML=`<div class="subject-top"><span class="icon">${s.icon}</span><span class="tag">ICSE · Class 10</span></div><h3>${s.name}</h3><p>${s.desc}</p><div class="subject-foot"><span>${s.chapters}</span><span class="arrow">↗</span></div>`;el.title='Search resources for '+s.name;el.addEventListener('click',()=>{document.getElementById('subjectSearch').value=s.name;renderSubjects(s.name);document.getElementById('library').scrollIntoView({behavior:'smooth'});renderNotes(s.name)});subjectGrid.appendChild(el)})}
+
+function renderSubjects(filter=''){
+subjectGrid.innerHTML='';
+let list=subjects.filter(s=>(s.name+' '+s.chapters+' '+s.desc).toLowerCase().includes(filter.toLowerCase()));
+if(!list.length){
+subjectGrid.innerHTML='<div class="empty">No matching subject yet.</div>';
+return;
+}
+list.forEach(s=>{
+let el=document.createElement('article');
+el.className='subject';
+el.style.setProperty('--accent',s.accent);
+el.innerHTML=`<div class="subject-top"><span class="icon">${s.icon}</span><span class="tag">ICSE · Class 10</span></div><h3>${s.name}</h3><p>${s.desc}</p><div class="subject-foot"><span>${s.chapters}</span><span class="arrow">↗</span></div>`;
+el.addEventListener('click',()=>{
+if(s.name==='Mathematics'){
+showChapters();
+}else{
+document.getElementById('subjectSearch').value=s.name;
+renderSubjects(s.name);
+document.getElementById('library').scrollIntoView({behavior:'smooth'});
+renderNotes(s.name);
+}
+});
+subjectGrid.appendChild(el);
+});
+}
+function showChapters(){
+subjectGrid.innerHTML='';
+noteGrid.innerHTML='';
+document.getElementById('library').scrollIntoView({behavior:'smooth'});
+let heading=document.createElement('h3');
+heading.textContent='Mathematics · 22 Chapters';
+noteGrid.appendChild(heading);
+for(let i=1;i<=22;i++){
+let btn=document.createElement('button');
+btn.className='btn';
+btn.style.margin='6px';
+btn.textContent='Chapter '+i;
+btn.onclick=()=>{
+if(i===1){
+renderNotes('Chapter 1');
+}else{
+noteGrid.innerHTML='<div class="empty">Notes for Chapter '+i+' will be available soon.</div>';
+}
+};
+noteGrid.appendChild(btn);
+}
+}
+
 function renderNotes(filter=''){noteGrid.innerHTML='';let list=resources.filter(r=>(r.title+' '+r.subject).toLowerCase().includes(filter.toLowerCase()));if(!list.length){noteGrid.innerHTML=`<div class="empty">No notes available yet.</div>`;return}list.forEach(r=>{let el=document.createElement('article');el.className='note';el.innerHTML=`<small>${escapeHtml(r.subject)}</small><h4>${escapeHtml(r.title)}</h4><img src="${escapeHtml(r.url)}" alt="${escapeHtml(r.title)}" style="width:100%;height:auto;border-radius:12px;display:block">`;noteGrid.appendChild(el)})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('subjectSearch').addEventListener('input',e=>{renderSubjects(e.target.value);renderNotes(e.target.value)});
