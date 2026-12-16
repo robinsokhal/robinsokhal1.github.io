@@ -109,7 +109,42 @@ renderNotes('Chapter '+i);
 noteGrid.appendChild(btn);
 }
 }
+
 function renderNotes(filter=''){
+noteGrid.innerHTML='';
+
+let list=resources.filter(r=>
+(r.title+' '+r.subject).toLowerCase().includes(filter.toLowerCase())
+);
+
+if(!list.length){
+noteGrid.innerHTML='<div class="empty">No notes available yet.</div>';
+return;
+}
+
+list.forEach(r=>{
+let el=document.createElement('article');
+el.className='note';
+
+let isPdf=r.url.toLowerCase().endsWith('.pdf');
+
+el.innerHTML=`
+<small>${escapeHtml(r.subject)}</small>
+<h4>${escapeHtml(r.title)}</h4>
+${isPdf
+? `<iframe src="${escapeHtml(r.url)}#toolbar=0" 
+style="width:100%;height:700px;border:0;border-radius:12px;"
+loading="lazy"></iframe>`
+: `<img src="${escapeHtml(r.url)}"
+alt="${escapeHtml(r.title)}"
+style="width:100%;height:auto;border-radius:12px;display:block">`
+}
+`;
+
+noteGrid.appendChild(el);
+});
+}
+
 noteGrid.innerHTML='';
 let list=resources.filter(r=>(r.title+' '+r.subject).toLowerCase().includes(filter.toLowerCase()));
 
