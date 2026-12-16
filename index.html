@@ -42,7 +42,7 @@ const subjects=[
 {name:'Commercial Studies',icon:'◇',accent:'#c5b1dc',desc:'Definitions, concepts & examples',chapters:'Business · Finance · Management'}
 ];
 let resources=[];resources.push({title:'Chapter 1 – Introduction to GST',subject:'Mathematics',url:'Maths/GST/IMG_4627.png'});subjectGrid=document.getElementById('subjectGrid'),noteGrid=document.getElementById('noteGrid');
-
+resources.push({title:'Chapter 2 – Banking',subject:'Mathematics',url:'Maths/Ch-2%20Banking/IMG_4595.png'});
 function renderSubjects(filter=''){
 subjectGrid.innerHTML='';
 let list=subjects.filter(s=>(s.name+' '+s.chapters+' '+s.desc).toLowerCase().includes(filter.toLowerCase()));
@@ -81,11 +81,7 @@ btn.className='btn';
 btn.style.margin='6px';
 btn.textContent=i===1?'Chapter 1 – GST':'Chapter '+i;
 btn.onclick=()=>{
-if(i===1){
-renderNotes('Chapter 1');
-}else{
-noteGrid.innerHTML='<div class="empty">Notes for Chapter '+i+' will be available soon.</div>';
-}
+renderNotes('Chapter '+i);
 };
 noteGrid.appendChild(btn);
 }
