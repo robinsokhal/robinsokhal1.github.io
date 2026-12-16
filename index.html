@@ -43,6 +43,29 @@ const subjects=[
 ];
 let resources=[];resources.push({title:'Chapter 1 – Introduction to GST',subject:'Mathematics',url:'Maths/GST/IMG_4627.png'});subjectGrid=document.getElementById('subjectGrid'),noteGrid=document.getElementById('noteGrid');
 resources.push({title:'Chapter 2 – Banking',subject:'Mathematics',url:'Maths/Ch-2%20Banking/IMG_4595.png'});
+
+resources.push(
+{title:'Chapter 3 – Shares and Dividend',subject:'Mathematics',url:'Maths/Maths_Chapter_03.pdf'},
+{title:'Chapter 4 – Linear Inequation',subject:'Mathematics',url:'Maths/Maths_Chapter_04.pdf'},
+{title:'Chapter 5 – Quadratic Equations',subject:'Mathematics',url:'Maths/Maths_Chapter_05.pdf'},
+{title:'Chapter 6 – Quadratic Equations Problems',subject:'Mathematics',url:'Maths/Maths_Chapter_06.pdf'},
+{title:'Chapter 7 – Ratio and Proportion',subject:'Mathematics',url:'Maths/Maths_Chapter_07.pdf'},
+{title:'Chapter 8 – Factorisation',subject:'Mathematics',url:'Maths/Maths_Chapter_08.pdf'},
+{title:'Chapter 9 – Matrices',subject:'Mathematics',url:'Maths/Maths_Chapter_09.pdf'},
+{title:'Chapter 10 – A.P. and G.P.',subject:'Mathematics',url:'Maths/Maths_Chapter_10.pdf'},
+{title:'Chapter 11 – Reflection',subject:'Mathematics',url:'Maths/Maths_Chapter_11.pdf'},
+{title:'Chapter 12 – Midpoint and Section Formula',subject:'Mathematics',url:'Maths/Maths_Chapter_12.pdf'},
+{title:'Chapter 13 – Equation of Straight Line',subject:'Mathematics',url:'Maths/Maths_Chapter_13.pdf'},
+{title:'Chapter 14 – Similarities',subject:'Mathematics',url:'Maths/Maths_Chapter_14.pdf'},
+{title:'Chapter 15 – Locus',subject:'Mathematics',url:'Maths/Maths_Chapter_15.pdf'},
+{title:'Chapter 16 – Circles',subject:'Mathematics',url:'Maths/Maths_Chapter_16.pdf'},
+{title:'Chapter 17 – Construction',subject:'Mathematics',url:'Maths/Maths_Chapter_17.pdf'},
+{title:'Chapter 18 – Mensuration',subject:'Mathematics',url:'Maths/Maths_Chapter_18.pdf'},
+{title:'Chapter 19 – Trigonometric Identities',subject:'Mathematics',url:'Maths/Maths_Chapter_19.pdf'},
+{title:'Chapter 20 – Trigonometric Tables',subject:'Mathematics',url:'Maths/Maths_Chapter_20.pdf'},
+{title:'Chapter 22 – Central Tendency',subject:'Mathematics',url:'Maths/Maths_Chapter_22.pdf'},
+{title:'Chapter 23 – Probability',subject:'Mathematics',url:'Maths/Maths_Chapter_23.pdf'}
+);
 function renderSubjects(filter=''){
 subjectGrid.innerHTML='';
 let list=subjects.filter(s=>(s.name+' '+s.chapters+' '+s.desc).toLowerCase().includes(filter.toLowerCase()));
@@ -86,8 +109,33 @@ renderNotes('Chapter '+i);
 noteGrid.appendChild(btn);
 }
 }
+function renderNotes(filter=''){
+noteGrid.innerHTML='';
+let list=resources.filter(r=>(r.title+' '+r.subject).toLowerCase().includes(filter.toLowerCase()));
 
-function renderNotes(filter=''){noteGrid.innerHTML='';let list=resources.filter(r=>(r.title+' '+r.subject).toLowerCase().includes(filter.toLowerCase()));if(!list.length){noteGrid.innerHTML=`<div class="empty">No notes available yet.</div>`;return}list.forEach(r=>{let el=document.createElement('article');el.className='note';el.innerHTML=`<small>${escapeHtml(r.subject)}</small><h4>${escapeHtml(r.title)}</h4><img src="${escapeHtml(r.url)}" alt="${escapeHtml(r.title)}" style="width:100%;height:auto;border-radius:12px;display:block">`;noteGrid.appendChild(el)})}
+if(!list.length){
+noteGrid.innerHTML='<div class="empty">No notes available yet.</div>';
+return;
+}
+
+list.forEach(r=>{
+let el=document.createElement('article');
+el.className='note';
+
+let isPdf=r.url.toLowerCase().endsWith('.pdf');
+
+el.innerHTML=`
+<small>${escapeHtml(r.subject)}</small>
+<h4>${escapeHtml(r.title)}</h4>
+${isPdf
+? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Open PDF →</a>`
+: `<img src="${escapeHtml(r.url)}" alt="${escapeHtml(r.title)}" style="width:100%;height:auto;border-radius:12px;display:block">`
+}`;
+
+noteGrid.appendChild(el);
+});
+}
+
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('subjectSearch').addEventListener('input',e=>{renderSubjects(e.target.value);renderNotes(e.target.value)});
 function openUpload(){document.getElementById('uploadModal').classList.add('open')}function closeUpload(){document.getElementById('uploadModal').classList.remove('open')}
