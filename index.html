@@ -146,30 +146,6 @@ function renderNotes(filter = '') {
       }
     `;
 
-    noteGrid.appendChild(el);
-  });
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[c]));
-}
-
-document.getElementById('subjectSearch')
-  .addEventListener('input', e => {
-    renderSubjects(e.target.value);
-    renderNotes(e.target.value);
-  });
-
-function openUpload() {
-  document.getElementById('uploadModal').classList.add('open');
-}
-
 function closeUpload() {
   document.getElementById('uploadModal').classList.remove('open');
 }
