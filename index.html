@@ -146,18 +146,13 @@ function renderNotes(filter = '') {
       }
     `;
 
-function closeUpload() {
-  document.getElementById('uploadModal').classList.remove('open');
-}
-        style="width:100%;height:auto;border-radius:12px;display:block">
-        `}
-      `;
-
       noteGrid.appendChild(el);
     });
 }
 
 function closeUpload() {
+    document.getElementById('uploadModal').classList.remove('open');
+}
 function addResource() {
   let title = document.getElementById('resourceTitle').value.trim();
   let subject = document.getElementById('resourceSubject').value.trim();
