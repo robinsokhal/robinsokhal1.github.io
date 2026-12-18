@@ -113,14 +113,23 @@ noteGrid.appendChild(btn);
 }
 
 
+
 function renderNotes(filter = '') {
   noteGrid.innerHTML = '';
 
-  let list = resources.filter(r =>
-    (r.title + ' ' + r.subject)
-      .toLowerCase()
-      .includes(filter.toLowerCase())
-  );
+  let search = filter.toLowerCase().trim();
+
+  let list = resources.filter(r => {
+    let text = (r.title + ' ' + r.subject).toLowerCase();
+
+    if (search.startsWith('chapter ')) {
+      let chapter = search.replace('chapter ', '').trim();
+      return text.includes(chapter) &&
+             (text.includes('chapter') || text.includes('ch-'));
+    }
+
+    return text.includes(search);
+  });
 
   if (!list.length) {
     noteGrid.innerHTML =
@@ -139,68 +148,14 @@ function renderNotes(filter = '') {
       <h4>${escapeHtml(r.title)}</h4>
       ${
         isPdf
-          ? `<a href="${escapeHtml(r.url)}"
-               target="_blank"
-               rel="noopener">Open PDF →</a>`
-          : `<img src="${escapeHtml(r.url)}"
-               alt="${escapeHtml(r.title)}"
-               style="width:100%;height:auto;border-radius:12px;display:block">`
+          ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Open PDF →</a>`
+          : `<img src="${escapeHtml(r.url)}" alt="${escapeHtml(r.title)}" style="width:100%;height:auto;border-radius:12px;display:block">`
       }
     `;
 
-      noteGrid.appendChild(el);
-    });
-}
-
-function closeUpload() {
-    document.getElementById('uploadModal').classList.remove('open');
-}
-function addResource() {
-  let title = document.getElementById('resourceTitle').value.trim();
-  let subject = document.getElementById('resourceSubject').value.trim();
-  let file = document.getElementById('resourceFile').files[0];
-
-  if (!title || !subject || !file) {
-    alert('Please add a title, subject, and select a PDF.');
-    return;
-  }
-
-  if (file.type !== 'application/pdf' &&
-      !file.name.toLowerCase().endsWith('.pdf')) {
-    alert('Please choose a PDF file.');
-    return;
-  }
-
-  resources.push({
-    title,
-    subject,
-    file,
-    url: URL.createObjectURL(file)
+    noteGrid.appendChild(el);
   });
-
-  document.getElementById('resourceTitle').value = '';
-  document.getElementById('resourceSubject').value = '';
-  document.getElementById('resourceFile').value = '';
-
-  closeUpload();
-  renderNotes(document.getElementById('subjectSearch').value);
 }
-
-function downloadResource(i) {
-  let filtered = resources.filter(r =>
-    (r.title + ' ' + r.subject).toLowerCase()
-      .includes(document.getElementById('subjectSearch').value.toLowerCase())
-  );
-
-  let r = filtered[i];
-  if (!r) return;
-
-  let a = document.createElement('a');
-  a.href = r.url;
-  a.download = r.file ? r.file.name : r.title;
-  a.click();
-}
-
 renderSubjects();
 renderNotes();
 
