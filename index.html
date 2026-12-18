@@ -66,6 +66,8 @@ resources.push(
 {title:'Chapter 22 – Central Tendency',subject:'Mathematics',url:'Maths/Maths_Chapter_22.pdf'},
 {title:'Chapter 23 – Probability',subject:'Mathematics',url:'Maths/Maths_Chapter_23.pdf'}
 );
+const subjectGrid = document.getElementById('subjectGrid');
+const noteGrid = document.getElementById('noteGrid');
 function renderSubjects(filter=''){
 subjectGrid.innerHTML='';
 let list=subjects.filter(s=>(s.name+' '+s.chapters+' '+s.desc).toLowerCase().includes(filter.toLowerCase()));
