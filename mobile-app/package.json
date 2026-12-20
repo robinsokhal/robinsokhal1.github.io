@@ -1,0 +1,20 @@
+{
+  "name": "robins-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Robin's Arcade — Candy Pop mobile game app",
+  "scripts": {
+    "sync": "cap sync",
+    "ios": "cap open ios",
+    "android": "cap open android",
+    "assets": "cap copy"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/android": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

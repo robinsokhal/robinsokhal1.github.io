@@ -1,0 +1,10 @@
+node_modules/
+dist/
+www/
+ios/
+android/
+.DS_Store
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
