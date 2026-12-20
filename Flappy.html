@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flappy Bird</title>
+<style>
+body {
+  margin: 0;
+  background: #70c5ce;
+  text-align: center;
+  font-family: Arial;
+}
+h1 { color: white; }
+canvas {
+  background: #70c5ce;
+  border: 3px solid white;
+  max-width: 95vw;
+}
+button {
+  padding: 14px 30px;
+  font-size: 20px;
+  border: 0;
+  border-radius: 12px;
+  background: orange;
+}
+</style>
+</head>
+<body>
+<h1>🐤 Flappy Bird</h1>
+<canvas id="game" width="360" height="500"></canvas>
+<p><button onclick="start()">START / FLY</button></p>
+<p id="score">Score: 0</p>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let bird, pipes, score, playing, frame;
+
+function start() {
+  bird = {x:75,y:200,velocity:0};
+  pipes = [];
+  score = 0;
+  frame = 0;
+  playing = true;
+  document.getElementById("score").textContent = "Score: 0";
+}
+
+function fly() {
+  if (!playing) return;
+  bird.velocity = -6;
+}
+
+canvas.addEventListener("pointerdown", fly);
+
+function draw() {
+  ctx.clearRect(0,0,360,500);
+
+  if (playing) {
+    frame++;
+    bird.velocity += 0.3;
+    bird.y += bird.velocity;
+
+    if (frame % 100 === 0) {
+      let gap = 145;
+      let top = 60 + Math.random()*180;
+      pipes.push({x:360,top:top,gap:gap,passed:false});
+    }
+
+    pipes.forEach(p => {
+      p.x -= 2;
+      ctx.fillStyle = "#238b35";
+      ctx.fillRect(p.x,0,50,p.top);
+      ctx.fillRect(p.x,p.top+p.gap,50,500);
+
+      if (!p.passed && p.x+50<bird.x) {
+        score++;
+        p.passed = true;
+        document.getElementById("score").textContent = "Score: "+score;
+      }
+
+      if (bird.x+15>p.x && bird.x-15<p.x+50 &&
+          (bird.y-15<p.top || bird.y+15>p.top+p.gap)) {
+        playing = false;
+      }
+    });
+
+    pipes = pipes.filter(p => p.x > -50);
+
+    if (bird.y > 485 || bird.y < 15) playing = false;
+  }
+
+  ctx.fillStyle = "#ffdc35";
+  ctx.beginPath();
+  ctx.arc(bird ? bird.x : 75,bird ? bird.y : 200,15,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.fillStyle = "#222";
+  ctx.beginPath();
+  ctx.arc(bird ? bird.x+5 : 80,bird ? bird.y-4 : 196,3,0,Math.PI*2);
+  ctx.fill();
+
+  if (!playing) {
+    ctx.fillStyle = "white";
+    ctx.font = "bold 25px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("Tap START to play!",180,260);
+  }
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+</body>
+</html>
