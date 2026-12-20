@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#281a3d"><meta name="description" content="Robin's Arcade — a pocket-sized world of games.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="arcade-icon.svg" type="image/svg+xml">
+<title>Robin's Arcade</title>
+<style>
+:root{--ink:#29183d;--plum:#352047;--pink:#ff83b8;--mint:#8de7e2;--butter:#ffd98a;--lav:#b9a1ff;--cream:#fff4e5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 8% 0,#59365f 0,transparent 34%),radial-gradient(ellipse at 100% 35%,#315d62 0,transparent 30%),#21152f}
+header{text-align:center;padding:30px 16px 16px}.eyebrow{font-size:11px;letter-spacing:4px;color:var(--mint);font-weight:900}.brand{font-size:clamp(38px,9vw,68px);font-weight:1000;line-height:1;margin:12px 0;background:linear-gradient(90deg,var(--butter),var(--pink),var(--mint));color:transparent;background-clip:text}.tagline{color:#e7d9ec;margin:0}
+main{max-width:980px;margin:auto;padding:10px 16px 48px}.topbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 24px}
+button{border:0;border-radius:15px;padding:12px 18px;font-weight:850;font-size:15px;color:var(--ink);background:linear-gradient(135deg,var(--pink),#ffc0d8);box-shadow:0 7px 18px #09031355;cursor:pointer}button.alt{background:#ffffff16;color:white;border:1px solid #ffffff30;box-shadow:none}button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px}.card{position:relative;overflow:hidden;border-radius:24px;padding:20px;min-height:205px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 32px #09031355}.card:nth-child(1){background:linear-gradient(145deg,#ffc2d9,#ff8fba)}.card:nth-child(2){background:linear-gradient(145deg,#b8f4e6,#75d6c6)}.card:nth-child(3){background:linear-gradient(145deg,#e0d3ff,#bba3f6)}.emoji{font-size:43px}.card h2{margin:7px 0 4px;font-size:23px}.card p{margin:0 0 15px;color:#4f3a60;font-size:14px}.card button{background:#352047;color:white;width:100%}
+#stage{display:none;margin-top:18px;border:1px solid #ffffff2b;background:#281a3ddd;border-radius:24px;padding:16px;text-align:center}#stage.show{display:block}#stage h2{margin:12px 0}.gameframe{width:100%;height:min(72vh,650px);border:0;border-radius:16px;background:#70c5ce}
+canvas{max-width:100%;width:360px;height:auto;border:2px solid #ffffff44;border-radius:16px;background:#18233c;touch-action:none}
+#cells{display:grid;grid-template-columns:repeat(3,min(25vw,90px));gap:8px;justify-content:center;margin:18px auto}#cells button{height:min(25vw,90px);font-size:34px;padding:0;background:#e0d3ff}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px}#status{color:#f5e8ff}footer{text-align:center;color:#c8b8d0;font-size:12px;padding:24px}
+@media(max-width:480px){header{padding-top:24px}.card{min-height:180px}}
+</style></head><body>
+<header><div class="eyebrow">✦ PLAY • SMILE • REPEAT ✦</div><div class="brand">ROBIN'S ARCADE</div><p class="tagline">A little world of big fun 🍬</p></header>
+<main><div class="topbar"><button class="alt" onclick="goHome()">⌂ All games</button><button id="install" hidden>＋ Install app</button></div>
+<section id="home" class="grid">
+<article class="card"><div><div class="emoji">🐤</div><h2>Flappy Bird</h2><p>Fly through the gaps and beat your high score.</p></div><button onclick="openGame('flappy')">Play now ✦</button></article>
+<article class="card"><div><div class="emoji">🐍</div><h2>Snake</h2><p>Collect the treats, grow longer and avoid the edges.</p></div><button onclick="openGame('snake')">Play now ✦</button></article>
+<article class="card"><div><div class="emoji">⭕</div><h2>Tic Tac Toe</h2><p>Challenge a friend in this classic two-player game.</p></div><button onclick="openGame('ttt')">Play now ✦</button></article>
+</section>
+<section id="stage"><button class="alt" onclick="goHome()">← Back to arcade</button><h2 id="gameTitle"></h2><div id="area"></div></section></main>
+<footer>ROBIN'S ARCADE · MADE FOR FUN ✦</footer>
+<script>
+const home=document.getElementById('home'),stage=document.getElementById('stage'),area=document.getElementById('area');let loop=null;
+function goHome(){if(loop)clearInterval(loop);loop=null;stage.classList.remove('show');home.style.display='grid';area.innerHTML=''}
+function openGame(g){if(loop)clearInterval(loop);loop=null;home.style.display='none';stage.classList.add('show');area.innerHTML='';
+if(g==='flappy'){document.getElementById('gameTitle').textContent='🐤 Flappy Bird';let f=document.createElement('iframe');f.className='gameframe';f.src='flappy.html';f.title='Flappy Bird';area.append(f)}
+if(g==='snake')snakeGame();if(g==='ttt')ticGame()}
+function snakeGame(){document.getElementById('gameTitle').textContent='🐍 Snake';area.innerHTML='<p id="score">Score: 0</p><canvas id="board" width="360" height="360"></canvas><div class="controls"><button class="alt" onclick="changeDir(0,-1)">↑</button></div><div class="controls"><button class="alt" onclick="changeDir(-1,0)">←</button><button class="alt" onclick="changeDir(0,1)">↓</button><button class="alt" onclick="changeDir(1,0)">→</button></div><button onclick="startSnake()">Restart</button><p id="status">Use arrow keys or buttons.</p>';
+startSnake()}
+let snake,dir,food,points;
+function startSnake(){if(loop)clearInterval(loop);let c=document.getElementById('board');if(!c)return;snake=[{x:9,y:9},{x:8,y:9},{x:7,y:9}];dir={x:1,y:0};points=0;food={x:14,y:9};document.getElementById('score').textContent='Score: 0';document.getElementById('status').textContent='Use arrow keys or buttons.';drawSnake();loop=setInterval(tickSnake,125)}
+function changeDir(x,y){if(!snake||x===-dir.x&&y===-dir.y)return;dir={x,y}}
+function tickSnake(){let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=18||h.y>=18||snake.some(p=>p.x===h.x&&p.y===h.y)){clearInterval(loop);loop=null;document.getElementById('status').textContent='Game over! Tap Restart to play again.';return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){points++;document.getElementById('score').textContent='Score: '+points;food={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*18)}}else snake.pop();drawSnake()}
+function drawSnake(){let c=document.getElementById('board');if(!c)return;let x=c.getContext('2d');x.fillStyle='#18233c';x.fillRect(0,0,360,360);x.fillStyle='#ff83b8';x.fillRect(food.x*20+2,food.y*20+2,16,16);snake.forEach((p,i)=>{x.fillStyle=i?'#8de7e2':'#ffd98a';x.fillRect(p.x*20+1,p.y*20+1,18,18)})}
+document.addEventListener('keydown',e=>{if(!stage.classList.contains('show'))return;let m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};if(m[e.key]){e.preventDefault();changeDir(...m[e.key])}});
+function ticGame(){document.getElementById('gameTitle').textContent='⭕ Tic Tac Toe';area.innerHTML='<p id="status">Player X starts</p><div id="cells"></div><button onclick="ticGame()">New round</button>';window.tt=['','','','','','','','',''];window.turn='X';window.done=false;paintTtt()}
+function paintTtt(){let el=document.getElementById('cells');if(!el)return;el.innerHTML='';tt.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.setAttribute('aria-label','Square '+(i+1)+' '+(v||'empty'));b.onclick=()=>moveTtt(i);el.append(b)})}
+function moveTtt(i){if(done||tt[i])return;tt[i]=turn;let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let win=wins.some(a=>a.every(k=>tt[k]===turn));if(win){done=true;document.getElementById('status').textContent='Player '+turn+' wins! 🎉'}else if(tt.every(Boolean)){done=true;document.getElementById('status').textContent="It's a draw!"}else{turn=turn==='X'?'O':'X';document.getElementById('status').textContent='Player '+turn+' turn'}paintTtt()}
+let promptInstall;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e;document.getElementById('install').hidden=false});document.getElementById('install').onclick=async()=>{if(promptInstall){promptInstall.prompt();await promptInstall.userChoice;promptInstall=null}else alert('On iPhone/iPad: open Share, then choose Add to Home Screen.')};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+</script></body></html>
