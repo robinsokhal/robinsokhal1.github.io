@@ -26,8 +26,48 @@ for(let i=0;i<9;i++){let a=i/9*Math.PI*2,x=Math.cos(a)*17,z=Math.sin(a)*17;let c
 // central fountain
 const fountain=new THREE.Mesh(new THREE.CylinderGeometry(3,3.5,.7,24),lav);fountain.position.set(0,.35,0);scene.add(fountain);const water=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,.12,24),mint);water.position.set(0,.76,0);scene.add(water);
 const zone=new THREE.Mesh(new THREE.TorusGeometry(20,.22,8,100),new THREE.MeshBasicMaterial({color:0xff83b8}));zone.rotation.x=Math.PI/2;zone.position.y=.18;scene.add(zone);
-function character(name,color,x,z,team){let g=new THREE.Group();g.position.set(x,0,z);let body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.85,4,8),mat(color));body.position.y=1.15;body.castShadow=true;g.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.43,12,10),mat(0xffd2b0));head.position.y=2.05;g.add(head);let hair=new THREE.Mesh(new THREE.SphereGeometry(.45,10,7,0,Math.PI*2,0,Math.PI*.55),mat(team?0x49334b:0x35263c));hair.position.y=2.2;g.add(hair);let eyeMat=mat(0x30223a);for(let q of [-.14,.14]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.045,6,6),eyeMat);eye.position.set(q,2.08,.38);g.add(eye)}let badge=new THREE.Mesh(new THREE.SphereGeometry(.15,8,8),team?gold:white);badge.position.set(0,1.2,.49);g.add(badge);g.userData={name,team,hp:100,alive:true,cd:0,home:new THREE.Vector3(x,0,z)};scene.add(g);return g}
-const squad=[character('Robin',0xff83b8,0,7,true),character('Tanu',0x8de7e2,-3,9,true),character('Prethi',0xb9a1ff,3,9,true),character('Jashu',0xffd98a,0,12,true)];
+function character(name,color,x,z,team){
+ let g=new THREE.Group();g.position.set(x,0,z);
+ const styles={
+  Robin:{top:0x292633,bottom:0x171927,skin:0xffc39d,hair:0x2a2024,kind:'cap'},
+  Tanu:{top:0x75452e,bottom:0x24212a,skin:0xd6a078,hair:0x38251e,kind:'curly'},
+  Jashu:{top:0xf5b8cb,bottom:0xf4c8d6,skin:0xf1c3a5,hair:0x211b22,kind:'long'},
+  Prethi:{top:0xe9d9b8,bottom:0x29496c,skin:0xf0c4a8,hair:0x211b22,kind:'long'}
+ };
+ const s=styles[name]||styles.Robin;
+ const make=(geo,m,x,y,z)=>{let o=new THREE.Mesh(geo,mat(m));o.position.set(x,y,z);o.castShadow=true;g.add(o);return o};
+ // Distinct outfits based on the four custom character sheets.
+ if(name==='Jashu'){
+   make(new THREE.ConeGeometry(.78,1.35,12),s.bottom,0,.78,0);
+   make(new THREE.CapsuleGeometry(.34,.48,4,8),s.top,0,1.55,0);
+ }else{
+   make(new THREE.CapsuleGeometry(.43,.72,4,8),s.top,0,1.35,0);
+   make(new THREE.CylinderGeometry(.19,.22,.78,8),s.bottom,-.2,.42,0);
+   make(new THREE.CylinderGeometry(.19,.22,.78,8),s.bottom,.2,.42,0);
+ }
+ // Tanu's beige sweater panel and Prethi's cream top detail.
+ if(name==='Tanu') make(new THREE.BoxGeometry(.2,.55,.045),0xd8c5a4,0,1.48,.39);
+ if(name==='Prethi') make(new THREE.BoxGeometry(.36,.12,.04),0xf8ebd2,0,1.52,.39);
+ make(new THREE.SphereGeometry(.39,12,10),s.skin,0,2.15,0);
+ if(s.kind==='curly'){
+   for(let k=0;k<9;k++){let a=k/9*Math.PI*2;make(new THREE.SphereGeometry(.19,7,6),s.hair,Math.cos(a)*.27,2.42+Math.sin(a)*.08,Math.sin(a)*.24)}
+   make(new THREE.SphereGeometry(.34,9,7),s.hair,0,2.39,0);
+ }else{
+   make(new THREE.SphereGeometry(.42,10,7,0,Math.PI*2,0,Math.PI*.58),s.hair,0,2.37,0);
+   if(s.kind==='long'){make(new THREE.CapsuleGeometry(.17,.75,4,7),s.hair,-.34,1.78,-.12);make(new THREE.CapsuleGeometry(.17,.75,4,7),s.hair,.34,1.78,-.12)}
+ }
+ if(s.kind==='cap'){
+   make(new THREE.CylinderGeometry(.43,.43,.16,12),0x171824,0,2.68,0);
+   make(new THREE.BoxGeometry(.48,.045,.25),0x171824,0,2.62,.35);
+   make(new THREE.BoxGeometry(.12,.08,.04),0xf0e6da,0,2.69,.4);
+ }
+ const eyeMat=mat(0x30223a);for(let q of [-.14,.14]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.045,6,6),eyeMat);eye.position.set(q,2.17,.36);g.add(eye)}
+ if(name==='Robin'||name==='Tanu'){make(new THREE.BoxGeometry(.11,.11,.04),0x292633,-.16,2.18,.37);make(new THREE.BoxGeometry(.11,.11,.04),0x292633,.16,2.18,.37)}
+ make(new THREE.SphereGeometry(.13,8,8),team?gold:white,0,1.28,.43);
+ g.userData={name,team,hp:100,alive:true,cd:0,home:new THREE.Vector3(x,0,z)};
+ scene.add(g);return g
+}
+const squad=[character('Robin',0xff83b8,0,7,true),character('Tanu',0x8de7e2,-3,9,true),character('Jashu',0xffd98a,3,9,true),character('Prethi',0xb9a1ff,0,12,true)];
 const enemies=[];for(let i=0;i<8;i++){let a=Math.random()*6.28,r=13+Math.random()*20;enemies.push(character('Rival '+(i+1),[0xff9c61,0x7f8cff,0xf06e91][i%3],Math.cos(a)*r,Math.sin(a)*r,false))}
 let active=0,player=squad[0],health=100,score=0,ended=false,fireHeld=false,aim=0;
 function nearest(from,arr){let best=null,dist=1e9;for(let e of arr){if(!e.userData.alive)continue;let d=from.position.distanceTo(e.position);if(d<dist){dist=d;best=e}}return best}
